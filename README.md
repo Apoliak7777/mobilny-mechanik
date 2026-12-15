@@ -46,3 +46,7 @@ a nenačítava nič z cudzích serverov.
 ## Písma
 
 Barlow a Barlow Condensed, SIL Open Font License 1.1 – `docs/assets/pisma/OFL.txt`.
+
+## Licencia
+
+Všetky práva vyhradené © Apoliak. Kód, dizajn, texty ani obrázky nie je dovolené kopírovať, upravovať, šíriť ani inak použiť bez predchádzajúceho písomného súhlasu. Repozitár je verejný len kvôli prevádzke webu, nejde o open source. Plné znenie je v súbore [LICENSE](LICENSE).
