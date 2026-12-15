@@ -53,7 +53,7 @@ button{font:inherit}
 
 /* tlačidlá */
 .tlacidlo{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border:2px solid transparent;border-radius:var(--r);font-size:1.0625rem;font-weight:700;line-height:1.15;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
-.tlacidlo-velke{min-height:58px;padding-inline:26px;font-size:1.125rem}
+.tlacidlo-velke{min-height:58px;padding-inline:22px;font-size:1.125rem}
 .tlacidlo-jantar{background:var(--jantar);color:var(--navy)}
 .tlacidlo-jantar:hover{background:var(--jantar-2)}
 .tlacidlo-obrys{border-color:rgba(255,255,255,.75);background:transparent;color:var(--biela)}
@@ -88,7 +88,7 @@ button{font:inherit}
 .uvod-foto img{width:100%;height:230px;object-fit:cover;object-position:62% 45%}
 @media (min-width:600px){.uvod-foto img{height:340px}.uvod-text{padding:48px 32px 56px}}
 @media (min-width:980px){
-  .uvod{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);min-height:min(80vh,700px)}
+  .uvod{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:min(80vh,700px)}
   .uvod-text{align-self:center;padding:72px 56px 80px max(24px,calc((100vw - var(--obal))/2 + 24px))}
   .uvod-foto{order:0}
   .uvod-foto img{position:absolute;inset:0;height:100%}
