@@ -2,12 +2,12 @@
   <div class="obal pata-in">
     <div class="pata-znacka">
       <img src="{{ stranka.zdroj }}assets/znak.svg" width="44" height="44" alt="">
-      <p><b>Mobilný mechanik</b><br>Výjazdový servis · {{ mesto_text }} a okolie</p>
+      <p><b>Mobilný mechanik</b><br>{{ mesto_veta.pata }}</p>
     </div>
     <p class="pata-kontakt">
       <a href="{{ tel.href }}">{{ tel.text }}</a><br>
-      <a href="{{ email.href }}">{{ email.text }}</a><br>
-      {{ pracovny_cas_kratko }}
+      {% if email.ok %}<a href="{{ email.href }}">{{ email.text }}</a><br>
+      {% endif %}      {{ pracovny_cas_kratko }}
     </p>
     <div class="pata-prevadzkovatel">
       <p>Prevádzkovateľ: {{ prev.nazov }}, {{ prev.sidlo }}, IČO {{ prev.ico }}{% if prev.cinnost %}<br>{{ prev.cinnost }}{% endif %}</p>

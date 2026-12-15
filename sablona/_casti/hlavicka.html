@@ -2,14 +2,14 @@
 <aside class="horny-pas tmave" aria-label="Pracovný čas a e-mail">
   <div class="obal horny-pas-in">
     <p>{{ pracovny_cas }} · noc a víkend po dohode</p>
-    <p><a href="{{ email.href }}">{{ email.text }}</a></p>
+    <p>{% if email.ok %}<a href="{{ email.href }}">{{ email.text }}</a> · {% endif %}<a href="{{ tel.href }}">{{ tel.text }}</a></p>
   </div>
 </aside>
 <header class="hlavicka">
   <div class="obal hlavicka-in">
     <a class="znacka" href="{{ stranka.domov }}">
       <img src="{{ stranka.zdroj }}assets/znak.svg" width="40" height="40" alt="">
-      <span><b>Mobilný mechanik</b><small>{{ mesto_text }} a okolie</small></span>
+      <span><b>Mobilný mechanik</b><small>{{ mesto_veta.hlavicka }}</small></span>
     </a>
     <nav class="menu" aria-label="Hlavné menu">
       <a href="{{ stranka.odkaz }}#sluzby">Služby</a>

@@ -255,6 +255,17 @@ def priprav(u: dict) -> tuple[dict, list[str]]:
     if not mesto:
         chybaju.append("mesto, z ktorého mechanik vyráža")
     k["mesto_text"] = mesto or chyba("mesto")
+    # Vety s mestom: kým mesto chýba, web ho vynechá (namiesto hranatých zátvoriek), zoznam chýbajúcich ho hlási ďalej.
+    k["mesto_veta"] = {
+        "hlavicka": f"{mesto} a okolie" if mesto else "Výjazdový autoservis",
+        "uvod": f"Výjazdový automechanik · {mesto} a okolie do 25 km" if mesto else "Výjazdový automechanik · výjazd do 25 km",
+        "oblast": (f"{mesto} a obce do 25 km, ďalej po dohode." if mesto else "Obce do 25 km, ďalej po dohode.")
+                  + " Za výjazd zaplatíte podľa vzdialenosti.",
+        "zona15": f"{mesto} a najbližšie obce" if mesto else "Najbližšie obce",
+        "pata": f"Výjazdový servis · {mesto} a okolie" if mesto else "Výjazdový servis do 25 km",
+        "titulok": f"Mobilný mechanik {mesto}" if mesto else "Mobilný mechanik",
+        "popis": f"pre {mesto} a okolie do 25 km" if mesto else "do 25 km",
+    }
 
     cislo = cislo_telefonu(u.get("telefon", ""))
     if not cislo:
@@ -282,6 +293,7 @@ def priprav(u: dict) -> tuple[dict, list[str]]:
     if not mech.get("prax_rokov"):
         chybaju.append("roky praxe mechanika")
     k["mech"] = {
+        "ok": bool(mech.get("meno") and mech.get("prax_rokov")),
         "meno": mech.get("meno") or chyba("meno"),
         "prax": str(mech.get("prax_rokov") or chyba("počet")),
         "fotka": mech.get("fotka") or "",
@@ -328,11 +340,15 @@ def priprav(u: dict) -> tuple[dict, list[str]]:
     obce_15, obce_25 = list(u.get("obce_15") or []), list(u.get("obce_25") or [])
     k["obce"] = {"je": bool(obce_15 or obce_25), "do15": ", ".join(obce_15), "do25": ", ".join(obce_25)}
 
+    volajte = f" Volajte {telefon_na_zobrazenie(cislo).replace(chr(160), ' ')}." if cislo else ""
     k["seo"] = {
-        "titulok": f"Mobilný mechanik {k['mesto_text']} – výjazd k autu, diagnostika, štart",
-        "popis": (f"Výjazdový automechanik pre {k['mesto_text']} a okolie do 25 km: naštartovanie vybitého auta "
-                  f"35 € s výjazdom, diagnostika kontrolky, výmena batérie. Cenu poviem vopred do telefónu."),
+        "titulok": f"{k['mesto_veta']['titulok']} – výjazd k autu, diagnostika, štart",
+        "popis": (f"Výjazdový automechanik {k['mesto_veta']['popis']}: naštartovanie vybitého auta 35 € s výjazdom, "
+                  f"diagnostika kontrolky, výmena batérie. Cenu poviem vopred do telefónu.{volajte}"),
     }
+    k["hodiny"] = u["otvaracie_hodiny"]
+    k["hodiny_dni"] = ",".join(str(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].index(d) + 1)
+                               for d in u["otvaracie_hodiny"]["dni"])
 
     dnes = dt.date.today()
     k["rok"] = dnes.year

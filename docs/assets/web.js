@@ -1,6 +1,29 @@
 /* Mobilný mechanik – objednávka výjazdu.
    Formulár nič neposiela na server: poskladá správu a otvorí ju vo WhatsAppe, v SMS alebo v e-maile,
    odoslanie potvrdí návštevník sám. Nič sa neukladá (žiadne cookies ani úložisko prehliadača). */
+/* Stav „teraz pracujem“ podľa pracovného času z údajov webu (slovenský čas, počíta sa len v prehliadači). */
+(function () {
+  'use strict';
+  var stav = document.getElementById('teraz');
+  if (!stav || !window.Intl) return;
+  try {
+    var dni = (stav.getAttribute('data-dni') || '').split(',');
+    var od = stav.getAttribute('data-od') || '';
+    var po = stav.getAttribute('data-do') || '';
+    var casti = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bratislava', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(function (c) { casti[c.type] = c.value; });
+    var den = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(casti.weekday) + 1;
+    var cas = casti.hour + ':' + casti.minute;
+    var otvorene = dni.indexOf(String(den)) >= 0 && cas >= od && cas < po;
+    stav.textContent = otvorene
+      ? 'Teraz pracujem – zavolajte, cenu poviem hneď.'
+      : 'Teraz je mimo pracovného času – v noci a cez víkend prídem po dohode.';
+    stav.className = 'teraz ' + (otvorene ? 'teraz-ano' : 'teraz-nie');
+    stav.hidden = false;
+  } catch (e) { /* bez stavu, web funguje ďalej */ }
+})();
+
 (function () {
   'use strict';
 

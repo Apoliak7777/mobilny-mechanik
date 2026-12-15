@@ -2,12 +2,12 @@
   "_navod": "Všetky údaje a texty webu. Prázdne údaje sa na webe ukážu v hranatých zátvorkách a web má dovtedy značku noindex. Po každej zmene spusti: python3 vyrob.py",
 
   "adresa_webu": "https://apoliak7777.github.io/mobilny-mechanik/",
-  "vlastna_domena": "",
+  "vlastna_domena": "mobilnymechanik.sk",
 
   "mesto": "",
   "kraj": "",
 
-  "telefon": "",
+  "telefon": "0905 638 150",
   "whatsapp": true,
   "email": "",
 

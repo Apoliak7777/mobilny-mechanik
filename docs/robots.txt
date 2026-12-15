@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://apoliak7777.github.io/mobilny-mechanik/sitemap.xml
+Sitemap: https://mobilnymechanik.sk/sitemap.xml

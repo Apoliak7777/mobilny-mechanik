@@ -27,13 +27,14 @@
 <main id="obsah">
   <section class="uvod tmave" aria-labelledby="uvod-nadpis">
     <div class="uvod-text">
-      <p class="uvod-miesto">Výjazdový automechanik · {{ mesto_text }} a okolie do 25 km</p>
+      <p class="uvod-miesto">{{ mesto_veta.uvod }}</p>
       <h1 id="uvod-nadpis">Auto nenaštartuje? <span>Prídem k vám.</span></h1>
       <p class="uvod-perex">Diagnostika, štart a drobné opravy pred domom alebo v práci. Cenu poviem do telefónu ešte pred výjazdom.</p>
       <div class="uvod-akcie">
         <a class="tlacidlo tlacidlo-jantar tlacidlo-velke" href="{{ tel.href }}"><svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>Zavolať {{ tel.text }}</a>
         {% if wa.ok %}<a class="tlacidlo tlacidlo-obrys tlacidlo-velke" href="{{ wa.odkaz }}" target="_blank" rel="noopener"><svg class="ikona" aria-hidden="true"><use href="#i-sprava"/></svg>Napísať na WhatsApp</a>{% else %}<a class="tlacidlo tlacidlo-obrys tlacidlo-velke" href="#objednavka">Objednať online</a>{% endif %}
       </div>
+      <p class="teraz" id="teraz" data-dni="{{ hodiny_dni }}" data-od="{{ hodiny.od }}" data-do="{{ hodiny.do }}" hidden></p>
       <ul class="dovera">
         <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Cena vopred do telefónu</li>
         <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Do 60 minút som u vás</li>
@@ -115,7 +116,7 @@
       </figure>
       <div class="o-mne-text">
         <h2 id="omne-nadpis">Kto k vám príde</h2>
-        <p>{{ mech.meno }}, automechanik s {{ mech.prax }} rokmi praxe. Jazdím s Renaultom Express, v ktorom mám diagnostiku, štartovací booster, batérie a náradie na opravy na mieste.</p>
+        <p>{% if mech.ok %}{{ mech.meno }}, automechanik s {{ mech.prax }} rokmi praxe. {% endif %}Jazdím s Renaultom Express, v ktorom mám diagnostiku, štartovací booster, batérie a náradie na opravy na mieste.</p>
         <p>Na každú prácu dostanete doklad a záruku. Ak sa auto nedá opraviť na mieste, poviem vám prečo a kam s ním.</p>
         <ul class="vo-voze">
           <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Diagnostika</li>
@@ -131,13 +132,13 @@
     <div class="obal">
       <div class="sekcia-hlava">
         <h2 id="oblast-nadpis">Kde pôsobím</h2>
-        <p>{{ mesto_text }} a obce do 25 km, ďalej po dohode. Za výjazd zaplatíte podľa vzdialenosti.</p>
+        <p>{{ mesto_veta.oblast }}</p>
       </div>
       <div class="zony">
         <section class="zona" aria-labelledby="zona-15">
           <h3 id="zona-15">Do 15 km</h3>
           <p class="zona-cena">výjazd 20 €</p>
-          {% if obce.do15 %}<p class="obce">{{ mesto_text }}, {{ obce.do15 }}</p>{% else %}<p class="obce">{{ mesto_text }} a najbližšie obce</p>{% endif %}
+          {% if obce.do15 %}<p class="obce">{{ mesto_text }}, {{ obce.do15 }}</p>{% else %}<p class="obce">{{ mesto_veta.zona15 }}</p>{% endif %}
         </section>
         <section class="zona" aria-labelledby="zona-25">
           <h3 id="zona-25">Do 25 km</h3>
@@ -224,8 +225,8 @@
         <h2 id="kontakt-nadpis">Kontakt</h2>
         <dl>
           <div><dt>Telefón{% if wa.ok %} a WhatsApp{% endif %}</dt><dd class="velky"><a href="{{ tel.href }}">{{ tel.text }}</a></dd></div>
-          <div><dt>E-mail</dt><dd><a href="{{ email.href }}">{{ email.text }}</a></dd></div>
-          <div><dt>Pracovný čas</dt><dd>{{ pracovny_cas }}</dd></div>
+          {% if email.ok %}<div><dt>E-mail</dt><dd><a href="{{ email.href }}">{{ email.text }}</a></dd></div>
+          {% endif %}          <div><dt>Pracovný čas</dt><dd>{{ pracovny_cas }}</dd></div>
           <div><dt>Noc a víkend</dt><dd>{{ noc_a_vikend }}</dd></div>
         </dl>
       </section>
