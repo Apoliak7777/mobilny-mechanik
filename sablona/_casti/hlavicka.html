@@ -1,0 +1,20 @@
+<a class="preskocit" href="#obsah">Preskočiť na obsah</a>
+<header class="hlavicka tmave">
+  <div class="obal hlavicka-in">
+    <a class="znacka" href="{{ stranka.domov }}">
+      <img src="{{ stranka.zdroj }}assets/logo.svg" width="40" height="40" alt="">
+      <span><b>Mobilný mechanik</b><small>{{ mesto_text }} a okolie</small></span>
+    </a>
+    <nav class="menu" aria-label="Hlavné menu">
+      <a href="{{ stranka.odkaz }}#sluzby">Služby a ceny</a>
+      <a href="{{ stranka.odkaz }}#postup">Ako to funguje</a>
+      <a href="{{ stranka.odkaz }}#oblast">Kde pôsobím</a>
+      <a href="{{ stranka.odkaz }}#objednavka">Objednávka</a>
+      <a href="{{ stranka.odkaz }}#otazky">Otázky</a>
+    </nav>
+    <a class="tlacidlo tlacidlo-jantar hlavicka-tel" href="{{ tel.href }}">
+      <svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>
+      <span class="len-sirsie">{{ tel.text }}</span><span class="skryte">Zavolať</span>
+    </a>
+  </div>
+</header>

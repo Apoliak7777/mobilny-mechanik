@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="sk">
+<head>
+{% include "_casti/hlava.html" %}
+<title>Stránka sa nenašla – Mobilný mechanik</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+{% include "_casti/ikony.html" %}
+{% include "_casti/hlavicka.html" %}
+
+<main id="obsah" class="nenaslo">
+  <div class="obal uzky">
+    <h1>Táto stránka tu nie je</h1>
+    <p class="perex">Adresa je zlá alebo stránka už neexistuje. Ak potrebujete výjazd, zavolajte alebo pokračujte na úvod.</p>
+    <p class="nenaslo-akcie">
+      <a class="tlacidlo tlacidlo-jantar" href="{{ tel.href }}"><svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>Zavolať {{ tel.text }}</a>
+      <a class="tlacidlo tlacidlo-svetle" href="{{ stranka.domov }}">Na úvod</a>
+    </p>
+  </div>
+</main>
+
+{% include "_casti/pata.html" %}
+</body>
+</html>

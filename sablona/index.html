@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="sk">
+<head>
+{% include "_casti/hlava.html" %}
+<title>{{ seo.titulok }}</title>
+<meta name="description" content="{{ seo.popis }}">
+{% if not kompletne %}<meta name="robots" content="noindex">
+{% endif %}<link rel="canonical" href="{{ web.url }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="Mobilný mechanik">
+<meta property="og:title" content="{{ seo.titulok }}">
+<meta property="og:description" content="{{ seo.popis }}">
+<meta property="og:url" content="{{ web.url }}">
+<meta property="og:image" content="{{ web.url }}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mobilný mechanik – výjazd k autu, diagnostika, štart">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{{ jsonld }}}</script>
+</head>
+<body>
+{% include "_casti/ikony.html" %}
+{% include "_casti/hlavicka.html" %}
+
+<main id="obsah">
+  <section class="uvod tmave" aria-labelledby="uvod-nadpis">
+    <div class="obal uvod-in">
+      <div class="uvod-text">
+        <p class="nadtitul">Výjazdový servis · {{ mesto_text }} a okolie do 25 km</p>
+        <h1 id="uvod-nadpis">Auto nenaštartuje? <span class="riadok">Prídem k vám.</span></h1>
+        <p class="uvod-perex">Diagnostika, štart a drobné opravy pred domom alebo v práci. Cenu poviem do telefónu ešte pred výjazdom.</p>
+        <div class="uvod-akcie">
+          <a class="tlacidlo tlacidlo-jantar tlacidlo-velke" href="{{ tel.href }}"><svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>Zavolať {{ tel.text }}</a>
+          <a class="tlacidlo tlacidlo-obrys tlacidlo-velke" href="#objednavka">Objednať online</a>
+        </div>
+        <ul class="fakty">
+          <li>Do 60 minút som u vás</li>
+          <li>Doklad a záruka na prácu</li>
+          <li>Kartou aj v hotovosti</li>
+        </ul>
+      </div>
+      <section class="cennik-uvod" aria-labelledby="najcastejsie-nadpis">
+        <h2 id="najcastejsie-nadpis">Najčastejšie výjazdy</h2>
+        <p class="pozn">Konečné ceny, poviem ich ešte do telefónu.</p>
+        <ul class="cennik">
+          {% for p in najcastejsie %}<li><span class="n">{{ p.nazov }}</span><span class="b" aria-hidden="true"></span><span class="c">{{ p.cena }}{% if p.pozn %}<small>{{ p.pozn }}</small>{% endif %}</span></li>
+          {% endfor %}
+        </ul>
+        <p class="pozn pozn-dph">{{ dph_veta }}</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="sluzby" class="sekcia" aria-labelledby="sluzby-nadpis">
+    <div class="obal">
+      <div class="sekcia-hlava">
+        <h2 id="sluzby-nadpis">Čo vyriešim na mieste</h2>
+        <p>Ceny sú za prácu. Diely účtujem podľa skutočnej ceny a bežné batérie mám vo voze.</p>
+      </div>
+      <div class="skupiny">
+        {% for g in sluzby %}<section class="skupina" aria-labelledby="sk-{{ g.id }}">
+          <h3 id="sk-{{ g.id }}">{{ g.nazov }}</h3>
+          <ul class="cennik cennik-sluzby">
+            {% for p in g.polozky %}<li>
+              <span class="n">{{ p.nazov }}</span><span class="b" aria-hidden="true"></span><span class="c">{{ p.cena }}{% if p.pozn %}<small>{{ p.pozn }}</small>{% endif %}</span>
+              <p class="popis">{{ p.popis }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+      </div>
+      <div class="vyjazd">
+        <section aria-labelledby="vyjazd-nadpis">
+          <h3 id="vyjazd-nadpis">Výjazd</h3>
+          <ul class="cennik">
+            {% for p in vyjazd %}<li><span class="n">{{ p.nazov }}</span><span class="b" aria-hidden="true"></span><span class="c">{{ p.cena }}</span></li>
+            {% endfor %}
+          </ul>
+        </section>
+        <p class="vyjazd-nie"><strong>Na mieste nerobím</strong> rozvody, spojku, motor ani klimatizáciu. Dostanete zápis z diagnostiky a odporučím overený servis.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="postup" class="sekcia sekcia-tmava tmave" aria-labelledby="postup-nadpis">
+    <div class="obal">
+      <h2 id="postup-nadpis">Ako to funguje</h2>
+      <ol class="kroky">
+        <li><p class="kedy">Teraz</p><h3>Zavoláte alebo objednáte online</h3><p>Popíšete, čo sa deje, a môžete poslať fotku palubnej dosky na WhatsApp.</p></li>
+        <li><p class="kedy">Do 10 minút</p><h3>Poviem cenu a čas príchodu</h3><p>Ešte pred výjazdom viete, koľko zaplatíte. Žiadne prekvapenia na mieste.</p></li>
+        <li><p class="kedy">Do 60 minút</p><h3>Vyriešim to na mieste</h3><p>Zaplatíte kartou alebo v hotovosti a dostanete doklad aj zápis z diagnostiky.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="oblast" class="sekcia" aria-labelledby="oblast-nadpis">
+    <div class="obal">
+      <div class="sekcia-hlava">
+        <h2 id="oblast-nadpis">Kde pôsobím</h2>
+        <p>{{ mesto_text }} a obce do 25 km, ďalej po dohode. Za výjazd zaplatíte podľa vzdialenosti.</p>
+      </div>
+      <div class="zony">
+        <section class="zona" aria-labelledby="zona-15">
+          <h3 id="zona-15">Do 15 km</h3>
+          <p class="zona-cena">výjazd 20 €</p>
+          {% if obce.do15 %}<p class="obce">{{ mesto_text }}, {{ obce.do15 }}</p>{% else %}<p class="obce">{{ mesto_text }} a najbližšie obce</p>{% endif %}
+        </section>
+        <section class="zona" aria-labelledby="zona-25">
+          <h3 id="zona-25">Do 25 km</h3>
+          <p class="zona-cena">ďalej 0,60 € za km</p>
+          {% if obce.do25 %}<p class="obce">{{ obce.do25 }}</p>{% else %}<p class="obce">Obce v okruhu 25 km</p>{% endif %}
+        </section>
+        <section class="zona" aria-labelledby="zona-dalej">
+          <h3 id="zona-dalej">Ďalej</h3>
+          <p class="zona-cena">po dohode</p>
+          <p class="obce">Zavolajte, poviem cenu aj čas príchodu.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="objednavka" class="sekcia sekcia-svetla" aria-labelledby="objednavka-nadpis">
+    <div class="obal objednavka-in">
+      <div class="formular-obal">
+        <h2 id="objednavka-nadpis">Objednať výjazd</h2>
+        <form id="formular" class="formular" novalidate data-tel="{{ tel.medzinarodne }}" data-wa="{{ wa.cislo }}" data-email="{{ email.adresa }}">
+          <fieldset class="volby">
+            <legend>Čo sa deje?</legend>
+            {% for v in volby_formulara %}<label class="volba"><input type="radio" name="problem" value="{{ v.hodnota }}"{% if kolo.prve %} checked{% endif %}><span><b>{{ v.nazov }}</b><small>{{ v.cena }}</small></span></label>
+            {% endfor %}
+          </fieldset>
+          <div class="pole">
+            <label for="f-adresa">Kde je auto?</label>
+            <input id="f-adresa" name="adresa" type="text" autocomplete="street-address" placeholder="Ulica a číslo, obec" aria-describedby="f-adresa-chyba f-poloha-stav">
+            <button type="button" class="poloha" id="f-poloha"><svg class="ikona" aria-hidden="true"><use href="#i-poloha"/></svg><span>Pridať polohu auta z telefónu</span></button>
+            <p class="stav" id="f-poloha-stav" aria-live="polite"></p>
+            <p class="chyba" id="f-adresa-chyba" hidden></p>
+          </div>
+          <div class="dve">
+            <div class="pole">
+              <label for="f-auto">Auto</label>
+              <input id="f-auto" name="auto" type="text" placeholder="Značka, model, rok">
+            </div>
+            <div class="pole">
+              <label for="f-telefon">Telefón</label>
+              <input id="f-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" aria-describedby="f-telefon-chyba">
+              <p class="chyba" id="f-telefon-chyba" hidden></p>
+            </div>
+          </div>
+          <div class="pole">
+            <label for="f-meno">Meno</label>
+            <input id="f-meno" name="meno" type="text" autocomplete="name" placeholder="Ako vás oslovím">
+          </div>
+          <div class="pole">
+            <label for="f-poznamka">Poznámka</label>
+            <textarea id="f-poznamka" name="poznamka" rows="3" placeholder="Napríklad: ráno len cvaká, svieti žltá kontrolka motora"></textarea>
+          </div>
+          <p class="chyba" id="f-kanal-chyba" hidden></p>
+          <div class="odoslat">
+            {% if wa.ok %}<button class="tlacidlo tlacidlo-jantar" type="submit" name="kanal" value="whatsapp"><svg class="ikona" aria-hidden="true"><use href="#i-sprava"/></svg>Odoslať cez WhatsApp</button>
+            <button class="tlacidlo tlacidlo-svetle" type="submit" name="kanal" value="sms"><svg class="ikona" aria-hidden="true"><use href="#i-sms"/></svg>Poslať SMS</button>
+            {% else %}<button class="tlacidlo tlacidlo-jantar" type="submit" name="kanal" value="sms"><svg class="ikona" aria-hidden="true"><use href="#i-sms"/></svg>Poslať SMS</button>
+            {% endif %}{% if email.ok %}<button class="tlacidlo tlacidlo-svetle" type="submit" name="kanal" value="email"><svg class="ikona" aria-hidden="true"><use href="#i-email"/></svg>Poslať e-mailom</button>
+            {% endif %}
+          </div>
+          <p class="pozn-formular">Pripravím správu, stačí ju odoslať. V pracovnom čase sa ozvem do 10 minút. Radšej voláte? <a href="{{ tel.href }}">{{ tel.text }}</a></p>
+          <p class="pozn-formular">Web údaje z formulára nikam neposiela ani neukladá, správu odošlete vy zo svojho telefónu alebo e-mailu. Viac v časti <a href="pravne-informacie.html#osobne-udaje">Ochrana osobných údajov</a>.</p>
+        </form>
+        <div id="hotovo" class="hotovo" hidden tabindex="-1">
+          <h3>Správa je pripravená</h3>
+          <p>Ak sa aplikácia neotvorila sama, ťuknite na Otvoriť správu a odošlite ju. Ozvem sa do 10 minút a potvrdím cenu aj čas príchodu.</p>
+          <p class="hotovo-akcie">
+            <a id="hotovo-znova" class="tlacidlo tlacidlo-jantar" href="#">Otvoriť správu</a>
+            <a class="tlacidlo tlacidlo-svetle" href="{{ tel.href }}"><svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>Radšej zavolať</a>
+          </p>
+          <p><button type="button" class="odkaz" id="hotovo-upravit">Upraviť objednávku</button></p>
+        </div>
+      </div>
+      <aside id="kontakt" class="kontakt" aria-labelledby="kontakt-nadpis">
+        <h2 id="kontakt-nadpis">Kontakt</h2>
+        <dl>
+          <div><dt>Telefón{% if wa.ok %} a WhatsApp{% endif %}</dt><dd class="velky"><a href="{{ tel.href }}">{{ tel.text }}</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="{{ email.href }}">{{ email.text }}</a></dd></div>
+          <div><dt>Pracovný čas</dt><dd>{{ pracovny_cas }}</dd></div>
+          <div><dt>Noc a víkend</dt><dd>{{ noc_a_vikend }}</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="o-mne" class="sekcia" aria-labelledby="omne-nadpis">
+    <div class="obal o-mne{% if mech.fotka %} s-fotkou{% endif %}">
+      {% if mech.fotka %}<figure class="o-mne-fotka">
+        <img src="{{ mech.fotka }}" width="{{ mech.sirka }}" height="{{ mech.vyska }}" alt="{{ mech.meno }} pri aute Renault Express" loading="lazy" decoding="async">
+      </figure>
+      {% endif %}<div class="o-mne-text">
+        <h2 id="omne-nadpis">Kto k vám príde</h2>
+        <p>{{ mech.meno }}, automechanik s {{ mech.prax }} rokmi praxe. Jazdím s Renaultom Express, v ktorom mám diagnostiku, štartovací booster, batérie a náradie na opravy na mieste.</p>
+        <p>Na každú prácu dostanete doklad a záruku. Ak sa auto nedá opraviť na mieste, poviem vám prečo a kam s ním.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="otazky" class="sekcia sekcia-otazky" aria-labelledby="otazky-nadpis">
+    <div class="obal otazky">
+      <h2 id="otazky-nadpis">Časté otázky</h2>
+      <div class="otazky-zoznam">
+        {% for q in otazky %}<details>
+          <summary>{{ q.otazka }}</summary>
+          <p>{{ q.odpoved }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include "_casti/pata.html" %}
+
+<nav class="spodna-lista tmave" aria-label="Rýchly kontakt">
+  <a class="tlacidlo tlacidlo-jantar" href="{{ tel.href }}"><svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>Zavolať</a>
+  <a class="tlacidlo tlacidlo-obrys" href="#objednavka">Objednať</a>
+</nav>
+<script src="assets/web.js?v={{ verzia }}" defer></script>
+</body>
+</html>

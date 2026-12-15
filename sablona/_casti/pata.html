@@ -1,0 +1,20 @@
+<footer class="pata tmave">
+  <div class="obal pata-in">
+    <div class="pata-znacka">
+      <img src="{{ stranka.zdroj }}assets/logo.svg" width="48" height="48" alt="">
+      <p><b>Mobilný mechanik</b><br>Výjazdový servis · {{ mesto_text }} a okolie</p>
+    </div>
+    <p class="pata-kontakt">
+      <a href="{{ tel.href }}">{{ tel.text }}</a><br>
+      <a href="{{ email.href }}">{{ email.text }}</a><br>
+      {{ pracovny_cas_kratko }}
+    </p>
+    <div class="pata-prevadzkovatel">
+      <p>Prevádzkovateľ: {{ prev.nazov }}, {{ prev.sidlo }}, IČO {{ prev.ico }}{% if prev.cinnost %}<br>{{ prev.cinnost }}{% endif %}</p>
+      <p><a href="{{ stranka.koren }}pravne-informacie.html">Právne informácie a ochrana osobných údajov</a></p>
+    </div>
+  </div>
+  <div class="obal pata-spodok">
+    <p>© {{ rok }} Mobilný mechanik</p>
+  </div>
+</footer>

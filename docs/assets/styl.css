@@ -1,0 +1,265 @@
+/* Mobilný mechanik – štýly webu */
+
+/* Písma Barlow a Barlow Condensed (SIL Open Font License 1.1, pisma/OFL.txt), uložené na webe */
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(pisma/barlow-400-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(pisma/barlow-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(pisma/barlow-500-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(pisma/barlow-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(pisma/barlow-condensed-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(pisma/barlow-condensed-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --navy:#111D3B;
+  --navy-2:#1B2A52;
+  --navy-ciara:#2C3E6B;
+  --na-tmavom:#CDD5E2;
+  --na-tmavom-2:#A3AEC3;
+  --biela:#FFFFFF;
+  --pozadie:#F3F5F9;
+  --ciara:#E0E5ED;
+  --ciara-2:#C8D0DD;
+  --ramik:#768396;
+  --text:#111D3B;
+  --tlmene:#4E596B;
+  --jantar:#F0A500;
+  --jantar-2:#FFB71F;
+  --jantar-svetla:#FFF6E0;
+  --chyba:#B42318;
+  --pismo:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --nadpis:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --obal:1160px;
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--biela);color:var(--text);font-family:var(--pismo);font-size:1.0625rem;line-height:1.6;font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-family:var(--nadpis);font-weight:700;line-height:1.05;letter-spacing:.005em;text-wrap:balance}
+p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+strong,b{font-weight:500}
+button{font:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.tmave :focus-visible{outline-color:var(--jantar)}
+.sada-ikon{position:absolute;width:0;height:0;overflow:hidden}
+.skryte{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.preskocit{position:absolute;left:12px;top:-80px;z-index:100;padding:10px 16px;background:var(--jantar);color:var(--navy);font-weight:500;text-decoration:none}
+.preskocit:focus{top:12px}
+.obal{max-width:var(--obal);margin-inline:auto;padding-inline:24px}
+@media (max-width:480px){.obal{padding-inline:18px}}
+.ikona{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* tlačidlá */
+.tlacidlo{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border:2px solid transparent;border-radius:4px;font-family:var(--nadpis);font-size:1.25rem;font-weight:700;line-height:1.1;letter-spacing:.01em;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.tlacidlo-velke{min-height:58px;padding-inline:26px;font-size:1.375rem}
+.tlacidlo-jantar{background:var(--jantar);color:var(--navy)}
+.tlacidlo-jantar:hover{background:var(--jantar-2)}
+.tlacidlo-obrys{border-color:currentColor;background:transparent;color:var(--biela)}
+.tlacidlo-obrys:hover{background:rgba(255,255,255,.08)}
+.tlacidlo-svetle{border-color:var(--navy);background:var(--biela);color:var(--navy)}
+.tlacidlo-svetle:hover{background:var(--pozadie)}
+.odkaz{padding:0;border:0;background:none;color:var(--navy);font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* hlavička */
+.hlavicka{position:sticky;top:0;z-index:50;background:var(--navy);color:var(--biela);border-bottom:1px solid var(--navy-ciara)}
+.hlavicka-in{display:flex;align-items:center;gap:24px;min-height:72px}
+.znacka{display:flex;align-items:center;gap:12px;min-width:0;color:var(--biela);text-decoration:none}
+.znacka img{width:40px;height:40px;flex:none}
+.znacka b{display:block;font-family:var(--nadpis);font-size:1.375rem;font-weight:700;line-height:1;letter-spacing:.03em;text-transform:uppercase}
+.znacka small{display:block;margin-top:4px;font-size:.875rem;line-height:1.2;color:var(--na-tmavom-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:none;margin-left:auto;gap:2px}
+.menu a{padding:8px 11px;color:var(--na-tmavom);font-weight:500;font-size:1rem;text-decoration:none}
+.menu a:hover{color:var(--biela);text-decoration:underline}
+.hlavicka-tel{margin-left:auto;min-height:46px;padding:8px 16px;font-size:1.1875rem;white-space:nowrap}
+@media (min-width:1080px){.menu{display:flex}.hlavicka-tel{margin-left:8px}}
+@media (max-width:600px){.hlavicka-tel{width:48px;height:48px;min-height:48px;padding:0}.hlavicka-tel .len-sirsie{display:none}.hlavicka-tel .ikona{width:22px;height:22px}}
+
+/* úvod */
+.uvod{padding:64px 0 72px;background:var(--navy);color:var(--biela)}
+.uvod-in{display:grid;gap:48px;align-items:center}
+@media (min-width:980px){.uvod{padding:88px 0 96px}.uvod-in{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:72px}}
+.nadtitul{margin-bottom:18px;color:var(--jantar);font-family:var(--nadpis);font-size:1.0625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-wrap:balance}
+.uvod h1{font-size:clamp(2.75rem,1.75rem + 4vw,4.625rem);line-height:.98;text-transform:uppercase}
+.uvod h1 .riadok{display:block;color:var(--jantar)}
+.uvod-perex{max-width:31em;margin-top:24px;color:var(--na-tmavom);font-size:1.25rem;line-height:1.55}
+.uvod-akcie{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+@media (max-width:479px){.uvod-akcie .tlacidlo{flex:1 1 100%}}
+.fakty{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:32px;color:var(--na-tmavom);font-size:1rem}
+.fakty li{display:flex;align-items:center;gap:10px}
+.fakty li::before{content:"";width:8px;height:8px;flex:none;background:var(--jantar)}
+
+/* cenníky */
+.cennik-uvod{padding:28px 28px 24px;border-radius:4px;background:var(--biela);color:var(--text)}
+@media (min-width:600px){.cennik-uvod{padding:32px 36px 28px}}
+.cennik-uvod h2{font-size:1.875rem;text-transform:uppercase}
+.pozn{color:var(--tlmene);font-size:.9375rem}
+.cennik-uvod h2+.pozn{margin-top:6px}
+.cennik{margin-top:14px}
+.cennik li{display:grid;grid-template-columns:auto minmax(16px,1fr) auto;align-items:baseline;column-gap:10px;padding:13px 0;border-bottom:1px solid var(--ciara)}
+.cennik li:last-child{border-bottom:0}
+.cennik .n{font-weight:500}
+.cennik .b{align-self:baseline;height:1px;border-bottom:2px dotted var(--ciara-2)}
+.cennik .c{font-family:var(--nadpis);font-size:1.5rem;font-weight:700;line-height:1;text-align:right;white-space:nowrap}
+.cennik .c small{display:block;margin-top:5px;color:var(--tlmene);font-family:var(--pismo);font-size:.8125rem;font-weight:400;line-height:1.2}
+.pozn-dph{margin-top:6px;padding-top:14px;border-top:1px solid var(--ciara)}
+@media (max-width:420px){.cennik li{grid-template-columns:1fr auto}.cennik .b{display:none}}
+
+/* sekcie */
+.sekcia{padding:80px 0}
+@media (max-width:720px){.sekcia{padding:60px 0}}
+.sekcia-svetla{background:var(--pozadie)}
+.sekcia-tmava{background:var(--navy);color:var(--biela)}
+.sekcia h2{font-size:clamp(2.125rem,1.55rem + 2.2vw,3rem);text-transform:uppercase}
+.sekcia-hlava{max-width:44rem;margin-bottom:40px}
+.sekcia-hlava p{margin-top:12px;color:var(--tlmene);font-size:1.1875rem}
+
+/* služby */
+.skupiny{display:grid;gap:44px}
+@media (min-width:920px){.skupiny{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}}
+.skupina h3{padding-bottom:12px;border-bottom:2px solid var(--navy);font-size:1.625rem;text-transform:uppercase}
+.cennik-sluzby{margin-top:4px}
+.cennik-sluzby li{padding:16px 0 18px}
+.popis{grid-column:1/-1;margin-top:6px;color:var(--tlmene);font-size:.9688rem;line-height:1.5}
+.vyjazd{display:grid;gap:20px 56px;margin-top:56px;padding:26px 28px;border:1px solid var(--ciara-2);border-radius:4px}
+@media (min-width:920px){.vyjazd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:30px 36px}}
+.vyjazd h3{font-size:1.625rem;text-transform:uppercase}
+.vyjazd .cennik{margin-top:6px}
+.vyjazd-nie{color:var(--tlmene);font-size:1.0625rem}
+.vyjazd-nie strong{color:var(--text)}
+
+/* postup */
+.kroky{display:grid;gap:32px;margin-top:40px}
+@media (min-width:860px){.kroky{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
+.kroky li{padding-top:22px;border-top:1px solid var(--navy-ciara)}
+.kedy{color:var(--jantar);font-family:var(--nadpis);font-size:1.375rem;font-weight:700;line-height:1.1}
+.kroky h3{margin-top:8px;font-size:1.625rem}
+.kroky li>p:last-child{margin-top:10px;color:var(--na-tmavom)}
+
+/* oblasť */
+.zony{border-top:1px solid var(--ciara-2)}
+.zona{display:grid;gap:4px;padding:22px 0;border-bottom:1px solid var(--ciara-2)}
+@media (min-width:860px){.zona{grid-template-columns:180px 220px minmax(0,1fr);align-items:baseline;gap:24px}}
+.zona h3{font-size:1.625rem;text-transform:uppercase}
+.zona-cena{font-weight:500;font-size:1.125rem}
+.obce{color:var(--tlmene)}
+
+/* objednávka */
+.objednavka-in{display:grid;gap:48px}
+@media (min-width:1000px){.objednavka-in{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:64px;align-items:start}}
+.formular-obal{padding:28px 22px;border:1px solid var(--ciara-2);border-radius:4px;background:var(--biela)}
+@media (min-width:600px){.formular-obal{padding:36px 40px}}
+.formular{display:grid;gap:22px;margin-top:24px}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+legend{margin-bottom:10px;padding:0;font-weight:500}
+.volby{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+.volba{position:relative;display:block;cursor:pointer}
+.volba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.volba span{position:relative;display:block;height:100%;padding:12px 12px 12px 42px;border:1px solid var(--ramik);border-radius:4px;background:var(--biela)}
+.volba span::before{content:"";position:absolute;left:14px;top:15px;width:18px;height:18px;border:2px solid var(--ramik);border-radius:50%;background:var(--biela)}
+.volba b{display:block;line-height:1.3}
+.volba small{display:block;margin-top:2px;color:var(--tlmene);font-size:.875rem;line-height:1.3}
+.volba input:checked+span{border-color:var(--navy);background:var(--jantar-svetla);box-shadow:inset 0 0 0 1px var(--navy)}
+.volba input:checked+span::before{border-color:var(--navy);background:radial-gradient(circle,var(--navy) 0 4px,var(--biela) 4.5px)}
+.volba input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}
+.volba:hover span{border-color:var(--navy)}
+@media (max-width:599px){
+  .volby{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .volba span{padding:10px 10px 10px 36px}
+  .volba span::before{left:11px;top:13px;width:16px;height:16px}
+  .volba input:checked+span::before{background:radial-gradient(circle,var(--navy) 0 3.5px,var(--biela) 4px)}
+}
+.pole label{display:block;margin-bottom:6px;font-weight:500}
+input[type=text],input[type=tel],textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--ramik);border-radius:4px;background:var(--biela);color:var(--text);font:inherit;font-size:1.0625rem}
+textarea{min-height:100px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#677387;opacity:1}
+input:focus-visible,textarea:focus-visible{border-color:var(--navy);outline:2px solid var(--navy);outline-offset:0}
+[aria-invalid=true]{border-color:var(--chyba)!important;box-shadow:inset 0 0 0 1px var(--chyba)}
+.chyba{margin-top:6px;color:var(--chyba);font-size:.9375rem;font-weight:500}
+.dve{display:grid;gap:22px}
+@media (min-width:600px){.dve{grid-template-columns:1fr 1fr}}
+.poloha{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:6px 0;border:0;background:none;color:var(--navy);font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.poloha .ikona{width:18px;height:18px}
+.stav{color:var(--tlmene);font-size:.9375rem}
+.stav:empty{display:none}
+.odoslat{display:flex;flex-wrap:wrap;gap:10px}
+.pozn-formular{color:var(--tlmene);font-size:.9375rem}
+.pozn-formular+.pozn-formular{margin-top:-12px}
+.hotovo{margin-top:24px;outline:none}
+.hotovo h3{font-size:1.875rem;text-transform:uppercase}
+.hotovo p{margin-top:12px}
+.hotovo-akcie{display:flex;flex-wrap:wrap;gap:10px}
+.kontakt h2{font-size:clamp(2.125rem,1.55rem + 2.2vw,3rem)}
+.kontakt dl{margin-top:20px;border-top:1px solid var(--ciara-2)}
+.kontakt dl div{padding:16px 0;border-bottom:1px solid var(--ciara-2)}
+.kontakt dt{color:var(--tlmene);font-size:.9375rem}
+.kontakt dd{margin-top:2px;font-weight:500;font-size:1.125rem;overflow-wrap:anywhere}
+.kontakt dd.velky{font-family:var(--nadpis);font-size:2.25rem;font-weight:700;line-height:1.1}
+.kontakt a{text-decoration:none}
+.kontakt a:hover{text-decoration:underline}
+
+/* kto príde */
+.o-mne{display:grid;gap:40px;align-items:center}
+@media (min-width:920px){.o-mne.s-fotkou{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.o-mne-fotka img{width:100%;height:auto;border-radius:4px}
+.o-mne-text{max-width:44rem}
+.o-mne-text p{margin-top:16px;font-size:1.1875rem}
+
+/* otázky */
+.sekcia-otazky{padding-top:0}
+.otazky-zoznam{max-width:50rem;margin-top:28px;border-top:1px solid var(--ciara-2)}
+.otazky details{border-bottom:1px solid var(--ciara-2)}
+.otazky summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font-weight:500;font-size:1.1875rem;list-style:none;cursor:pointer}
+.otazky summary::-webkit-details-marker{display:none}
+.otazky summary::after{content:"+";flex:none;width:28px;color:var(--navy);font-family:var(--nadpis);font-size:1.875rem;font-weight:700;line-height:1;text-align:center}
+.otazky details[open] summary::after{content:"–"}
+.otazky summary:hover{text-decoration:underline;text-underline-offset:3px}
+.otazky details p{max-width:44rem;padding:0 0 22px;color:var(--tlmene)}
+
+/* päta */
+.pata{padding-top:56px;background:var(--navy);color:var(--na-tmavom);font-size:.9375rem;line-height:1.65}
+.pata-in{display:grid;gap:28px}
+@media (min-width:880px){.pata-in{grid-template-columns:1.05fr .9fr 1.35fr;gap:40px}}
+.pata b{color:var(--biela);font-family:var(--nadpis);font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase}
+.pata a{color:var(--biela)}
+.pata-znacka{display:flex;align-items:flex-start;gap:14px}
+.pata-znacka img{width:48px;height:48px;flex:none}
+.pata-prevadzkovatel p+p{margin-top:8px}
+.pata-spodok{margin-top:40px;padding-block:20px;border-top:1px solid var(--navy-ciara);color:var(--na-tmavom-2)}
+
+/* spodná lišta na mobile */
+.spodna-lista{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--navy);border-top:1px solid var(--navy-ciara)}
+.spodna-lista .tlacidlo{min-height:50px;font-size:1.25rem}
+@media (max-width:859px){body:has(.spodna-lista){padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+@media (min-width:860px){.spodna-lista{display:none}}
+
+/* právne informácie a 404 */
+.uzky{max-width:52rem}
+.pravne,.nenaslo{padding:56px 0 88px}
+.pravne h1,.nenaslo h1{font-size:clamp(2.5rem,1.8rem + 2.6vw,3.5rem);text-transform:uppercase}
+.perex{margin-top:14px;color:var(--tlmene);font-size:1.1875rem}
+.obsah-stranky{margin-top:28px;padding:18px 0;border-block:1px solid var(--ciara-2)}
+.obsah-stranky ol{display:flex;flex-wrap:wrap;gap:6px 24px;list-style:decimal inside}
+.obsah-stranky a{font-weight:500}
+.pravne section{margin-top:48px}
+.pravne h2{font-size:1.875rem;text-transform:uppercase}
+.pravne h3{margin-top:28px;font-family:var(--pismo);font-size:1.1875rem;font-weight:500;line-height:1.3}
+.pravne section>p,.pravne section>ul{margin-top:12px}
+.pravne section ul{padding-left:1.2em;list-style:disc}
+.pravne section li+li{margin-top:8px}
+.udaje{margin-top:16px;border-top:1px solid var(--ciara-2)}
+.udaje div{display:grid;gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--ciara-2)}
+@media (min-width:640px){.udaje div{grid-template-columns:200px minmax(0,1fr)}}
+.udaje dt{color:var(--tlmene)}
+.udaje dd{overflow-wrap:anywhere}
+.aktualizacia{margin-top:48px;color:var(--tlmene);font-size:.9375rem}
+.nenaslo-akcie{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+@media print{
+  .hlavicka,.spodna-lista,.preskocit,.uvod-akcie,.formular-obal{display:none!important}
+  body{padding:0!important}
+  .uvod,.sekcia-tmava,.pata{background:none!important;color:#000!important}
+}

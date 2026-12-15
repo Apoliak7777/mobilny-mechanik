@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sk">
+<head>
+{% include "_casti/hlava.html" %}
+<title>Právne informácie a ochrana osobných údajov – Mobilný mechanik</title>
+<meta name="description" content="Prevádzkovateľ služby Mobilný mechanik, orgán dozoru, reklamácie, riešenie sporov a ochrana osobných údajov.">
+{% if not kompletne %}<meta name="robots" content="noindex">
+{% endif %}<link rel="canonical" href="{{ web.url }}pravne-informacie.html">
+</head>
+<body>
+{% include "_casti/ikony.html" %}
+{% include "_casti/hlavicka.html" %}
+
+<main id="obsah" class="pravne">
+  <div class="obal uzky">
+    <h1>Právne informácie</h1>
+    <p class="perex">Údaje o prevádzkovateľovi služby Mobilný mechanik, ceny a platba, reklamácie, riešenie sporov a ochrana osobných údajov.</p>
+    <nav class="obsah-stranky" aria-label="Obsah stránky">
+      <ol>
+        <li><a href="#prevadzkovatel">Prevádzkovateľ</a></li>
+        <li><a href="#ceny">Ceny a platba</a></li>
+        <li><a href="#reklamacie">Reklamácie a riešenie sporov</a></li>
+        <li><a href="#osobne-udaje">Ochrana osobných údajov</a></li>
+      </ol>
+    </nav>
+
+    <section id="prevadzkovatel" aria-labelledby="prevadzkovatel-nadpis">
+      <h2 id="prevadzkovatel-nadpis">Prevádzkovateľ</h2>
+      <dl class="udaje">
+        {% if prev.fo %}<div><dt>Meno a priezvisko</dt><dd>{{ prev.nazov }}</dd></div>
+        <div><dt>Miesto podnikania</dt><dd>{{ prev.sidlo }}</dd></div>
+        <div><dt>Bydlisko</dt><dd>{{ prev.bydlisko }}</dd></div>
+        {% else %}<div><dt>Obchodné meno</dt><dd>{{ prev.nazov }}</dd></div>
+        <div><dt>Sídlo</dt><dd>{{ prev.sidlo }}</dd></div>
+        {% endif %}<div><dt>IČO</dt><dd>{{ prev.ico }}</dd></div>
+        {% if prev.platitel_dph %}<div><dt>IČ DPH</dt><dd>{{ prev.ic_dph }}</dd></div>
+        {% endif %}<div><dt>Zápis</dt><dd>{{ prev.zapis }}</dd></div>
+        {% if prev.cinnost %}<div><dt>Predmet činnosti</dt><dd>{{ prev.cinnost }}</dd></div>
+        {% endif %}<div><dt>Telefón</dt><dd><a href="{{ tel.href }}">{{ tel.text }}</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="{{ email.href }}">{{ email.text }}</a></dd></div>
+        <div><dt>Orgán dozoru</dt><dd>Slovenská obchodná inšpekcia, {{ prev.soi }}</dd></div>
+      </dl>
+    </section>
+
+    <section id="ceny" aria-labelledby="ceny-nadpis">
+      <h2 id="ceny-nadpis">Ceny a platba</h2>
+      <p>Ceny na webe sú za prácu, diely sa účtujú podľa skutočnej ceny. Cenu výjazdu a práce povie mechanik vopred do telefónu. {% if prev.platitel_dph %}Ceny sú uvedené vrátane DPH.{% else %}Prevádzkovateľ nie je platiteľom DPH.{% endif %}</p>
+      <p>Platiť môžete kartou alebo v hotovosti, firmám sa vystaví faktúra. Na každú prácu dostanete doklad.</p>
+    </section>
+
+    <section id="reklamacie" aria-labelledby="reklamacie-nadpis">
+      <h2 id="reklamacie-nadpis">Reklamácie a riešenie sporov</h2>
+      <p>Ak nie ste spokojní s vykonanou prácou, ozvite sa telefonicky na čísle <a href="{{ tel.href }}">{{ tel.text }}</a> alebo e-mailom na <a href="{{ email.href }}">{{ email.text }}</a>. Reklamácia sa vybavuje podľa Občianskeho zákonníka a zákona č. 108/2024 Z. z. o ochrane spotrebiteľa.</p>
+      <p>Ak ste spotrebiteľ a nie ste spokojní s tým, ako bola vaša reklamácia vybavená, alebo sa domnievate, že prevádzkovateľ porušil vaše práva, môžete mu poslať žiadosť o nápravu na e-mail <a href="{{ email.href }}">{{ email.text }}</a>. Ak na ňu odpovie zamietavo alebo neodpovie do 30 dní od jej odoslania, máte právo podať návrh na začatie alternatívneho riešenia sporu podľa zákona č. 391/2015 Z. z. Návrh môžete podať Slovenskej obchodnej inšpekcii alebo inej oprávnenej právnickej osobe zo zoznamu, ktorý vedie Ministerstvo hospodárstva SR. Postup a formulár sú na stránke <a href="https://www.soi.sk/alternativne-riesenie-spotrebitelskych-sporov" rel="noopener">SOI o alternatívnom riešení spotrebiteľských sporov</a>.</p>
+    </section>
+
+    <section id="osobne-udaje" aria-labelledby="osobne-udaje-nadpis">
+      <h2 id="osobne-udaje-nadpis">Ochrana osobných údajov</h2>
+      <p>Prevádzkovateľom vašich osobných údajov je {{ prev.nazov }} (údaje vyššie). Vo veciach osobných údajov píšte na <a href="{{ email.href }}">{{ email.text }}</a> alebo volajte na <a href="{{ tel.href }}">{{ tel.text }}</a>.</p>
+
+      <h3>Aké údaje a prečo</h3>
+      <ul>
+        <li><strong>Objednávka výjazdu</strong> – meno, telefón, miesto, kde je auto (adresa alebo poloha), údaje o aute, popis problému a fotky, ak ich pošlete. Slúžia na vybavenie objednávky, výjazd a komunikáciu s vami. Právny základ: čl. 6 ods. 1 písm. b) nariadenia (EÚ) 2016/679 (GDPR) – opatrenia pred uzavretím zmluvy na vašu žiadosť a plnenie zmluvy.</li>
+        <li><strong>Doklady</strong> – údaje na doklade alebo faktúre (pri firmách obchodné meno, sídlo a IČO). Slúžia na vystavenie a uchovanie účtovných dokladov. Právny základ: čl. 6 ods. 1 písm. c) GDPR – povinnosti podľa zákona č. 431/2002 Z. z. o účtovníctve.</li>
+      </ul>
+      <p>Bez telefónneho čísla a miesta, kde je auto, nie je možné výjazd vybaviť.</p>
+
+      <h3>Ako funguje formulár na webe</h3>
+      <p>Formulár údaje nikam neodosiela a neukladá. Po kliknutí na tlačidlo sa vo vašom telefóne alebo počítači otvorí WhatsApp, SMS alebo e-mail s pripravenou správou a odoslanie potvrdzujete vy. Poloha auta sa do správy pridá, len ak kliknete na „Pridať polohu auta z telefónu“ a prehliadaču to povolíte.</p>
+
+      <h3>Komu sa údaje dostanú</h3>
+      <ul>
+        <li>Ak zvolíte WhatsApp, správu prenáša a spracúva aj WhatsApp Ireland Limited podľa svojich <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="noopener">zásad ochrany súkromia</a>. SMS doručuje váš mobilný operátor a e-mail poskytovateľ e-mailovej schránky.</li>
+        <li>Účtovné doklady môže spracúvať externý účtovník.</li>
+        <li>Orgánom verejnej moci len vtedy, keď to vyžaduje zákon.</li>
+      </ul>
+
+      <h3>Ako dlho</h3>
+      <p>Správy s objednávkou sa uchovávajú len kým sú potrebné na vybavenie objednávky a prípadnej reklamácie. Účtovné doklady sa uchovávajú desať rokov nasledujúcich po roku, ktorého sa týkajú (§ 35 ods. 3 zákona č. 431/2002 Z. z.).</p>
+
+      <h3>Vaše práva</h3>
+      <p>Máte právo na prístup k svojim údajom, ich opravu a vymazanie, obmedzenie spracúvania, prenosnosť a právo namietať (čl. 15 až 21 GDPR). Stačí napísať na <a href="{{ email.href }}">{{ email.text }}</a> alebo zavolať. Ak sa domnievate, že sa s vašimi údajmi zaobchádza v rozpore so zákonom, môžete podať návrh na začatie konania Úradu na ochranu osobných údajov Slovenskej republiky, Galvaniho 7/B, 821 04 Bratislava, <a href="https://dataprotection.gov.sk/sk/" rel="noopener">dataprotection.gov.sk</a>.</p>
+      <p>Automatizované rozhodovanie ani profilovanie sa nepoužíva.</p>
+
+      <h3>Web, cookies a hosting</h3>
+      <p>Web nepoužíva cookies, analytické ani reklamné nástroje a nenačítava nič z cudzích serverov – písma sú uložené priamo na webe. Web je uložený na službe GitHub Pages (GitHub, Inc., USA), ktorá pri zobrazení stránky spracúva technické údaje, napríklad IP adresu, na zabezpečenie prevádzky a ochranu pred zneužitím, a to aj mimo Európskej únie.</p>
+    </section>
+
+    <p class="aktualizacia">Posledná zmena: {{ dnes }}</p>
+  </div>
+</main>
+
+{% include "_casti/pata.html" %}
+</body>
+</html>

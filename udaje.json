@@ -1,0 +1,102 @@
+{
+  "_navod": "Všetky údaje a texty webu. Prázdne údaje sa na webe ukážu v hranatých zátvorkách a web má dovtedy značku noindex. Po každej zmene spusti: python3 vyrob.py",
+
+  "adresa_webu": "https://apoliak7777.github.io/mobilny-mechanik/",
+  "vlastna_domena": "",
+
+  "mesto": "",
+  "kraj": "",
+
+  "telefon": "",
+  "whatsapp": true,
+  "email": "",
+
+  "pracovny_cas": "Pondelok až piatok 7:00–19:00",
+  "pracovny_cas_kratko": "Po–pi 7:00–19:00, noc a víkend po dohode",
+  "noc_a_vikend": "Po dohode, príplatok 50 %",
+  "otvaracie_hodiny": {"dni": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "od": "07:00", "do": "19:00"},
+
+  "mechanik": {
+    "meno": "",
+    "prax_rokov": "",
+    "fotka": "",
+    "fotka_sirka": 0,
+    "fotka_vyska": 0
+  },
+
+  "prevadzkovatel": {
+    "_typ": "sro = obchodná spoločnosť, zivnostnik = fyzická osoba",
+    "typ": "",
+    "obchodne_meno": "",
+    "sidlo": "",
+    "bydlisko": "",
+    "ico": "",
+    "platitel_dph": false,
+    "ic_dph": "",
+    "zapis": "",
+    "cinnost": "Diagnostika a opravy cestných motorových vozidiel"
+  },
+
+  "najcastejsie": [
+    {"nazov": "Naštartovanie vybitého auta", "cena": "35 €", "pozn": "s výjazdom"},
+    {"nazov": "Diagnostika kontrolky", "cena": "35 €", "pozn": "+ výjazd"},
+    {"nazov": "Výmena batérie", "cena": "od 25 €", "pozn": "+ batéria"},
+    {"nazov": "Výjazd v meste do 15 km", "cena": "20 €", "pozn": ""}
+  ],
+
+  "sluzby": [
+    {
+      "id": "nenastartuje",
+      "nazov": "Nenaštartuje",
+      "polozky": [
+        {"nazov": "Naštartovanie vybitého auta", "cena": "35 €", "od": 35, "do": 35, "pozn": "s výjazdom", "popis": "Booster, test batérie a nabíjania. Poviem, či batéria vydrží, alebo ju treba vymeniť."},
+        {"nazov": "Výmena batérie", "cena": "od 25 €", "od": 25, "do": 0, "pozn": "+ batéria", "popis": "Montáž, registrácia batérie v riadiacej jednotke a odvoz starej batérie."},
+        {"nazov": "Hľadanie poruchy štartu", "cena": "40 €", "od": 40, "do": 40, "pozn": "za hodinu", "popis": "Štartér točí, ale motor nenaskočí: sviečky, žhavenie, palivo, imobilizér."}
+      ]
+    },
+    {
+      "id": "kontrolka",
+      "nazov": "Svieti kontrolka",
+      "polozky": [
+        {"nazov": "Diagnostika kontrolky", "cena": "35 €", "od": 35, "do": 35, "pozn": "+ výjazd", "popis": "Prečítam chyby, vysvetlím, čo znamenajú, a poviem, či môžete ďalej jazdiť."},
+        {"nazov": "Servisné úkony cez diagnostiku", "cena": "20–60 €", "od": 20, "do": 60, "pozn": "", "popis": "Reset servisného intervalu, adaptácie a servisná regenerácia DPF."},
+        {"nazov": "Výmena dielov na mieste", "cena": "40 €", "od": 40, "do": 40, "pozn": "za hodinu + diel", "popis": "Sviečky, cievky, snímače, relé a žhaviace sviečky, ak sú dobre prístupné."}
+      ]
+    },
+    {
+      "id": "dalsie",
+      "nazov": "Ďalšie práce",
+      "polozky": [
+        {"nazov": "Prezutie kolies na diskoch", "cena": "30 €", "od": 30, "do": 30, "pozn": "+ výjazd", "popis": "Štyri kolesá, kontrola tlaku a dotiahnutie momentovým kľúčom."},
+        {"nazov": "Drobné opravy", "cena": "od 10 €", "od": 10, "do": 0, "pozn": "+ diel", "popis": "Žiarovky, poistky a stierače, aby ste mohli bezpečne jazdiť ďalej."},
+        {"nazov": "Kontrola auta pred kúpou", "cena": "60–80 €", "od": 60, "do": 80, "pozn": "", "popis": "Diagnostika, stav batérie, obhliadka a písomný záznam, s ktorým sa ľahšie dohodnete na cene."}
+      ]
+    }
+  ],
+
+  "vyjazd": [
+    {"nazov": "V meste do 15 km", "cena": "20 €"},
+    {"nazov": "Ďalej", "cena": "0,60 € za km"},
+    {"nazov": "Noc (20:00–6:00), víkend a sviatok", "cena": "+50 %"}
+  ],
+
+  "volby_formulara": [
+    {"hodnota": "Auto nenaštartuje", "nazov": "Auto nenaštartuje", "cena": "35 € s výjazdom"},
+    {"hodnota": "Svieti kontrolka", "nazov": "Svieti kontrolka", "cena": "35 € + výjazd"},
+    {"hodnota": "Výmena batérie", "nazov": "Výmena batérie", "cena": "od 25 € + batéria"},
+    {"hodnota": "Prezutie kolies", "nazov": "Prezutie kolies", "cena": "30 € + výjazd"},
+    {"hodnota": "Kontrola auta pred kúpou", "nazov": "Kontrola pred kúpou", "cena": "60–80 €"},
+    {"hodnota": "Niečo iné", "nazov": "Niečo iné", "cena": "cenu poviem do telefónu"}
+  ],
+
+  "otazky": [
+    {"otazka": "Koľko stojí výjazd?", "odpoved": "V meste do 15 km 20 €, ďalej 0,60 € za kilometer. Naštartovanie auta je za 35 € aj s výjazdom."},
+    {"otazka": "Čo ak sa auto nedá opraviť na mieste?", "odpoved": "Platíte len výjazd a diagnostiku. Dostanete zápis s kódmi chýb a odporúčanie do overeného servisu."},
+    {"otazka": "Môžem platiť kartou?", "odpoved": "Áno, kartou aj v hotovosti. Firmám vystavím faktúru."},
+    {"otazka": "Prídete aj v noci alebo cez víkend?", "odpoved": "Áno, po dohode s príplatkom 50 %."},
+    {"otazka": "Robíte servis aj pre firmy?", "odpoved": "Áno. Pre firmy s viacerými autami ponúkam prednostný výjazd a pravidelnú kontrolu batérií. Zavolajte a dohodneme sa."}
+  ],
+
+  "obce_15": [],
+  "obce_25": []
+}
