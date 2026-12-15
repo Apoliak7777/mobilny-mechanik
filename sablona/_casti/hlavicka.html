@@ -1,13 +1,19 @@
 <a class="preskocit" href="#obsah">Preskočiť na obsah</a>
-<header class="hlavicka tmave">
+<aside class="horny-pas tmave" aria-label="Pracovný čas a e-mail">
+  <div class="obal horny-pas-in">
+    <p>{{ pracovny_cas }} · noc a víkend po dohode</p>
+    <p><a href="{{ email.href }}">{{ email.text }}</a></p>
+  </div>
+</aside>
+<header class="hlavicka">
   <div class="obal hlavicka-in">
     <a class="znacka" href="{{ stranka.domov }}">
-      <img src="{{ stranka.zdroj }}assets/logo.svg" width="40" height="40" alt="">
+      <img src="{{ stranka.zdroj }}assets/znak.svg" width="40" height="40" alt="">
       <span><b>Mobilný mechanik</b><small>{{ mesto_text }} a okolie</small></span>
     </a>
     <nav class="menu" aria-label="Hlavné menu">
-      <a href="{{ stranka.odkaz }}#sluzby">Služby a ceny</a>
-      <a href="{{ stranka.odkaz }}#postup">Ako to funguje</a>
+      <a href="{{ stranka.odkaz }}#sluzby">Služby</a>
+      <a href="{{ stranka.odkaz }}#cennik">Cenník</a>
       <a href="{{ stranka.odkaz }}#oblast">Kde pôsobím</a>
       <a href="{{ stranka.odkaz }}#objednavka">Objednávka</a>
       <a href="{{ stranka.odkaz }}#otazky">Otázky</a>

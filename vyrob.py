@@ -19,6 +19,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 KOREN = Path(__file__).resolve().parent
 SABLONY = KOREN / "sablona"
@@ -203,8 +204,8 @@ def json_ld(u: dict, k: dict) -> str:
         "name": "Mobilný mechanik",
         "description": k["seo"]["popis"],
         "url": k["web"]["url"],
-        "image": k["web"]["url"] + "og.png",
-        "logo": k["web"]["url"] + "assets/logo.svg",
+        "image": k["web"]["url"] + "og.jpg",
+        "logo": k["web"]["url"] + "assets/znak.svg",
         "priceRange": "20 – 80 €",
         "currenciesAccepted": "EUR",
         "paymentAccepted": "Hotovosť, platobná karta",
@@ -265,6 +266,9 @@ def priprav(u: dict) -> tuple[dict, list[str]]:
         "medzinarodne": f"+{cislo}" if cislo else "",
     }
     k["wa"] = {"ok": bool(cislo) and bool(u.get("whatsapp")), "cislo": cislo if u.get("whatsapp") else ""}
+    # Priamy odkaz na WhatsApp s pozdravom (úvod, záver a spodná lišta na mobile).
+    k["wa"]["odkaz"] = ("https://wa.me/" + cislo + "?text=" + quote("Dobrý deň, potrebujem výjazd mobilného mechanika.")
+                        if k["wa"]["ok"] else "#objednavka")
 
     email = (u.get("email") or "").strip()
     if not email:
@@ -318,6 +322,8 @@ def priprav(u: dict) -> tuple[dict, list[str]]:
     }
     k["dph_veta"] = ("Ceny sú vrátane DPH, na všetko dostanete doklad." if p.get("platitel_dph")
                      else "Nie som platiteľ DPH, na všetko dostanete doklad.")
+
+    k["uvod_cena"] = u["najcastejsie"][0] if u.get("najcastejsie") else {"nazov": "", "cena": "", "pozn": ""}
 
     obce_15, obce_25 = list(u.get("obce_15") or []), list(u.get("obce_25") or [])
     k["obce"] = {"je": bool(obce_15 or obce_25), "do15": ", ".join(obce_15), "do25": ", ".join(obce_25)}

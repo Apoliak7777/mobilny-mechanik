@@ -43,9 +43,13 @@ a nenačítava nič z cudzích serverov.
    `apoliak7777.github.io`.
 3. V nastaveniach repa (Pages) zapni *Enforce HTTPS*, keď GitHub vydá certifikát.
 
-## Písma
+## Písma a fotky
 
-Barlow a Barlow Condensed, SIL Open Font License 1.1 – `docs/assets/pisma/OFL.txt`.
+Písmo Archivo, SIL Open Font License 1.1 – `docs/assets/pisma/OFL-Archivo.txt` (staršie písma Barlow
+s `OFL.txt` ostávajú v priečinku, web ich už nenačítava).
+
+Fotky sú z Unsplash (licencia Unsplash), zdroje sú v `docs/assets/foto/ZDROJ.txt`. Keď budú vlastné
+fotky, nahradia sa súbory `docs/assets/foto/<meno>-<šírka>.webp` s rovnakými menami.
 
 ## Licencia
 

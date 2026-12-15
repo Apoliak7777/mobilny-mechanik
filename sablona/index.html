@@ -2,6 +2,7 @@
 <html lang="sk">
 <head>
 {% include "_casti/hlava.html" %}
+<link rel="preload" as="image" type="image/webp" href="assets/foto/kable-1200.webp" imagesrcset="assets/foto/kable-800.webp 800w, assets/foto/kable-1200.webp 1200w, assets/foto/kable-1600.webp 1600w, assets/foto/kable-2000.webp 2000w" imagesizes="(min-width: 980px) 50vw, 100vw" fetchpriority="high">
 <title>{{ seo.titulok }}</title>
 <meta name="description" content="{{ seo.popis }}">
 {% if not kompletne %}<meta name="robots" content="noindex">
@@ -12,7 +13,7 @@
 <meta property="og:title" content="{{ seo.titulok }}">
 <meta property="og:description" content="{{ seo.popis }}">
 <meta property="og:url" content="{{ web.url }}">
-<meta property="og:image" content="{{ web.url }}og.png">
+<meta property="og:image" content="{{ web.url }}og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mobilný mechanik – výjazd k autu, diagnostika, štart">
@@ -25,67 +26,29 @@
 
 <main id="obsah">
   <section class="uvod tmave" aria-labelledby="uvod-nadpis">
-    <div class="obal uvod-in">
-      <div class="uvod-text">
-        <p class="nadtitul">Výjazdový servis · {{ mesto_text }} a okolie do 25 km</p>
-        <h1 id="uvod-nadpis">Auto nenaštartuje? <span class="riadok">Prídem k vám.</span></h1>
-        <p class="uvod-perex">Diagnostika, štart a drobné opravy pred domom alebo v práci. Cenu poviem do telefónu ešte pred výjazdom.</p>
-        <div class="uvod-akcie">
-          <a class="tlacidlo tlacidlo-jantar tlacidlo-velke" href="{{ tel.href }}"><svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>Zavolať {{ tel.text }}</a>
-          <a class="tlacidlo tlacidlo-obrys tlacidlo-velke" href="#objednavka">Objednať online</a>
-        </div>
-        <ul class="fakty">
-          <li>Do 60 minút som u vás</li>
-          <li>Doklad a záruka na prácu</li>
-          <li>Kartou aj v hotovosti</li>
-        </ul>
+    <div class="uvod-text">
+      <p class="uvod-miesto">Výjazdový automechanik · {{ mesto_text }} a okolie do 25 km</p>
+      <h1 id="uvod-nadpis">Auto nenaštartuje? <span>Prídem k vám.</span></h1>
+      <p class="uvod-perex">Diagnostika, štart a drobné opravy pred domom alebo v práci. Cenu poviem do telefónu ešte pred výjazdom.</p>
+      <div class="uvod-akcie">
+        <a class="tlacidlo tlacidlo-jantar tlacidlo-velke" href="{{ tel.href }}"><svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>Zavolať {{ tel.text }}</a>
+        {% if wa.ok %}<a class="tlacidlo tlacidlo-obrys tlacidlo-velke" href="{{ wa.odkaz }}" target="_blank" rel="noopener"><svg class="ikona" aria-hidden="true"><use href="#i-sprava"/></svg>Napísať na WhatsApp</a>{% else %}<a class="tlacidlo tlacidlo-obrys tlacidlo-velke" href="#objednavka">Objednať online</a>{% endif %}
       </div>
-      <section class="cennik-uvod" aria-labelledby="najcastejsie-nadpis">
-        <h2 id="najcastejsie-nadpis">Najčastejšie výjazdy</h2>
-        <p class="pozn">Konečné ceny, poviem ich ešte do telefónu.</p>
-        <ul class="cennik">
-          {% for p in najcastejsie %}<li><span class="n">{{ p.nazov }}</span><span class="b" aria-hidden="true"></span><span class="c">{{ p.cena }}{% if p.pozn %}<small>{{ p.pozn }}</small>{% endif %}</span></li>
-          {% endfor %}
-        </ul>
-        <p class="pozn pozn-dph">{{ dph_veta }}</p>
-      </section>
+      <ul class="dovera">
+        <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Cena vopred do telefónu</li>
+        <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Do 60 minút som u vás</li>
+        <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Doklad a záruka na prácu</li>
+        <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Kartou aj v hotovosti</li>
+      </ul>
     </div>
+    <figure class="uvod-foto">
+      <img src="assets/foto/kable-1200.webp" srcset="assets/foto/kable-800.webp 800w, assets/foto/kable-1200.webp 1200w, assets/foto/kable-1600.webp 1600w, assets/foto/kable-2000.webp 2000w" sizes="(min-width: 980px) 50vw, 100vw" width="1600" height="1362" alt="Štartovacie káble v rukách mechanika pri motore auta" fetchpriority="high" decoding="async">
+      <figcaption class="uvod-cena"><span>{{ uvod_cena.nazov }}</span><b>{{ uvod_cena.cena }}</b>{% if uvod_cena.pozn %}<small>{{ uvod_cena.pozn }}</small>{% endif %}</figcaption>
+    </figure>
   </section>
 
-  <section id="sluzby" class="sekcia" aria-labelledby="sluzby-nadpis">
-    <div class="obal">
-      <div class="sekcia-hlava">
-        <h2 id="sluzby-nadpis">Čo vyriešim na mieste</h2>
-        <p>Ceny sú za prácu. Diely účtujem podľa skutočnej ceny a bežné batérie mám vo voze.</p>
-      </div>
-      <div class="skupiny">
-        {% for g in sluzby %}<section class="skupina" aria-labelledby="sk-{{ g.id }}">
-          <h3 id="sk-{{ g.id }}">{{ g.nazov }}</h3>
-          <ul class="cennik cennik-sluzby">
-            {% for p in g.polozky %}<li>
-              <span class="n">{{ p.nazov }}</span><span class="b" aria-hidden="true"></span><span class="c">{{ p.cena }}{% if p.pozn %}<small>{{ p.pozn }}</small>{% endif %}</span>
-              <p class="popis">{{ p.popis }}</p>
-            </li>
-            {% endfor %}
-          </ul>
-        </section>
-        {% endfor %}
-      </div>
-      <div class="vyjazd">
-        <section aria-labelledby="vyjazd-nadpis">
-          <h3 id="vyjazd-nadpis">Výjazd</h3>
-          <ul class="cennik">
-            {% for p in vyjazd %}<li><span class="n">{{ p.nazov }}</span><span class="b" aria-hidden="true"></span><span class="c">{{ p.cena }}</span></li>
-            {% endfor %}
-          </ul>
-        </section>
-        <p class="vyjazd-nie"><strong>Na mieste nerobím</strong> rozvody, spojku, motor ani klimatizáciu. Dostanete zápis z diagnostiky a odporučím overený servis.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="postup" class="sekcia sekcia-tmava tmave" aria-labelledby="postup-nadpis">
-    <div class="obal">
+  <section id="postup" class="postup" aria-labelledby="postup-nadpis">
+    <div class="obal postup-in">
       <h2 id="postup-nadpis">Ako to funguje</h2>
       <ol class="kroky">
         <li><p class="kedy">Teraz</p><h3>Zavoláte alebo objednáte online</h3><p>Popíšete, čo sa deje, a môžete poslať fotku palubnej dosky na WhatsApp.</p></li>
@@ -95,7 +58,76 @@
     </div>
   </section>
 
-  <section id="oblast" class="sekcia" aria-labelledby="oblast-nadpis">
+  <section id="sluzby" class="sekcia" aria-labelledby="sluzby-nadpis">
+    <div class="obal">
+      <div class="sekcia-hlava">
+        <h2 id="sluzby-nadpis">Čo vyriešim na mieste</h2>
+        <p>Vyberte, čo sa deje – formulár objednávky sa vyplní za vás.</p>
+      </div>
+      <div class="mozaika">
+        {% for d in dlazdice %}<a class="dlazdica dlazdica-{{ d.foto }}" href="#objednavka" data-volba="{{ d.volba }}">
+          <img src="assets/foto/{{ d.foto }}-800.webp" srcset="assets/foto/{{ d.foto }}-480.webp 480w, assets/foto/{{ d.foto }}-800.webp 800w, assets/foto/{{ d.foto }}-1200.webp 1200w" sizes="(min-width: 920px) 40vw, 100vw" width="800" height="600" alt="{{ d.alt }}" loading="lazy" decoding="async">
+          <span class="dlazdica-text">
+            <b>{{ d.nazov }}</b>
+            <span>{{ d.popis }}</span>
+            <em>{{ d.cena }}<svg class="ikona" aria-hidden="true"><use href="#i-sipka"/></svg></em>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="cennik" class="sekcia sekcia-svetla" aria-labelledby="cennik-nadpis">
+    <div class="obal cennik-in">
+      <div class="cennik-hlava">
+        <h2 id="cennik-nadpis">Cenník</h2>
+        <p>Ceny sú za prácu. Diely účtujem podľa skutočnej ceny a bežné batérie mám vo voze.</p>
+        <p class="pozn">{{ dph_veta }}</p>
+        <p class="vyjazd-nie"><strong>Na mieste nerobím</strong> rozvody, spojku, motor ani klimatizáciu. Dostanete zápis z diagnostiky a odporučím overený servis.</p>
+      </div>
+      <div class="cennik-zoznam">
+        {% for g in sluzby %}<section class="cennik-skupina" aria-labelledby="sk-{{ g.id }}">
+          <h3 id="sk-{{ g.id }}">{{ g.nazov }}</h3>
+          <ul>
+            {% for p in g.polozky %}<li>
+              <div><b>{{ p.nazov }}</b><span>{{ p.popis }}</span></div>
+              <p class="cena">{{ p.cena }}{% if p.pozn %}<small>{{ p.pozn }}</small>{% endif %}</p>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}<section class="cennik-skupina" aria-labelledby="vyjazd-nadpis">
+          <h3 id="vyjazd-nadpis">Výjazd</h3>
+          <ul>
+            {% for p in vyjazd %}<li><div><b>{{ p.nazov }}</b></div><p class="cena">{{ p.cena }}</p></li>
+            {% endfor %}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="o-mne" class="sekcia" aria-labelledby="omne-nadpis">
+    <div class="obal o-mne">
+      <figure class="o-mne-fotka">
+        {% if mech.fotka %}<img src="{{ mech.fotka }}" width="{{ mech.sirka }}" height="{{ mech.vyska }}" alt="{{ mech.meno }} pri aute Renault Express" loading="lazy" decoding="async">{% else %}<img src="assets/foto/motor-800.webp" srcset="assets/foto/motor-480.webp 480w, assets/foto/motor-800.webp 800w, assets/foto/motor-1200.webp 1200w" sizes="(min-width: 920px) 45vw, 100vw" width="800" height="600" alt="Mechanik pri oprave v motorovom priestore" loading="lazy" decoding="async">{% endif %}
+      </figure>
+      <div class="o-mne-text">
+        <h2 id="omne-nadpis">Kto k vám príde</h2>
+        <p>{{ mech.meno }}, automechanik s {{ mech.prax }} rokmi praxe. Jazdím s Renaultom Express, v ktorom mám diagnostiku, štartovací booster, batérie a náradie na opravy na mieste.</p>
+        <p>Na každú prácu dostanete doklad a záruku. Ak sa auto nedá opraviť na mieste, poviem vám prečo a kam s ním.</p>
+        <ul class="vo-voze">
+          <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Diagnostika</li>
+          <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Štartovací booster</li>
+          <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Batérie</li>
+          <li><svg class="ikona" aria-hidden="true"><use href="#i-fajka"/></svg>Náradie na opravy na mieste</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="oblast" class="sekcia sekcia-svetla" aria-labelledby="oblast-nadpis">
     <div class="obal">
       <div class="sekcia-hlava">
         <h2 id="oblast-nadpis">Kde pôsobím</h2>
@@ -121,7 +153,17 @@
     </div>
   </section>
 
-  <section id="objednavka" class="sekcia sekcia-svetla" aria-labelledby="objednavka-nadpis">
+  <section class="firmy tmave" aria-labelledby="firmy-nadpis">
+    <div class="obal firmy-in">
+      <div>
+        <h2 id="firmy-nadpis">Máte firemné autá?</h2>
+        <p>Pre firmy s viacerými autami ponúkam prednostný výjazd a pravidelnú kontrolu batérií. Firmám vystavím faktúru.</p>
+      </div>
+      <a class="tlacidlo tlacidlo-obrys tlacidlo-velke" href="{{ tel.href }}"><svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>Zavolajte a dohodneme sa</a>
+    </div>
+  </section>
+
+  <section id="objednavka" class="sekcia" aria-labelledby="objednavka-nadpis">
     <div class="obal objednavka-in">
       <div class="formular-obal">
         <h2 id="objednavka-nadpis">Objednať výjazd</h2>
@@ -190,20 +232,7 @@
     </div>
   </section>
 
-  <section id="o-mne" class="sekcia" aria-labelledby="omne-nadpis">
-    <div class="obal o-mne{% if mech.fotka %} s-fotkou{% endif %}">
-      {% if mech.fotka %}<figure class="o-mne-fotka">
-        <img src="{{ mech.fotka }}" width="{{ mech.sirka }}" height="{{ mech.vyska }}" alt="{{ mech.meno }} pri aute Renault Express" loading="lazy" decoding="async">
-      </figure>
-      {% endif %}<div class="o-mne-text">
-        <h2 id="omne-nadpis">Kto k vám príde</h2>
-        <p>{{ mech.meno }}, automechanik s {{ mech.prax }} rokmi praxe. Jazdím s Renaultom Express, v ktorom mám diagnostiku, štartovací booster, batérie a náradie na opravy na mieste.</p>
-        <p>Na každú prácu dostanete doklad a záruku. Ak sa auto nedá opraviť na mieste, poviem vám prečo a kam s ním.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="otazky" class="sekcia sekcia-otazky" aria-labelledby="otazky-nadpis">
+  <section id="otazky" class="sekcia sekcia-svetla" aria-labelledby="otazky-nadpis">
     <div class="obal otazky">
       <h2 id="otazky-nadpis">Časté otázky</h2>
       <div class="otazky-zoznam">
@@ -215,13 +244,23 @@
       </div>
     </div>
   </section>
+
+  <section class="zaver tmave" aria-labelledby="zaver-nadpis">
+    <div class="obal zaver-in">
+      <h2 id="zaver-nadpis">Stojí vám auto? <span>Zavolajte, cenu poviem ešte pred výjazdom.</span></h2>
+      <div class="zaver-akcie">
+        <a class="tlacidlo tlacidlo-jantar tlacidlo-velke" href="{{ tel.href }}"><svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>{{ tel.text }}</a>
+        {% if wa.ok %}<a class="tlacidlo tlacidlo-obrys tlacidlo-velke" href="{{ wa.odkaz }}" target="_blank" rel="noopener"><svg class="ikona" aria-hidden="true"><use href="#i-sprava"/></svg>WhatsApp</a>{% endif %}
+      </div>
+    </div>
+  </section>
 </main>
 
 {% include "_casti/pata.html" %}
 
 <nav class="spodna-lista tmave" aria-label="Rýchly kontakt">
   <a class="tlacidlo tlacidlo-jantar" href="{{ tel.href }}"><svg class="ikona" aria-hidden="true"><use href="#i-telefon"/></svg>Zavolať</a>
-  <a class="tlacidlo tlacidlo-obrys" href="#objednavka">Objednať</a>
+  {% if wa.ok %}<a class="tlacidlo tlacidlo-obrys" href="{{ wa.odkaz }}" target="_blank" rel="noopener"><svg class="ikona" aria-hidden="true"><use href="#i-sprava"/></svg>WhatsApp</a>{% else %}<a class="tlacidlo tlacidlo-obrys" href="#objednavka">Objednať</a>{% endif %}
 </nav>
 <script src="assets/web.js?v={{ verzia }}" defer></script>
 </body>

@@ -44,6 +44,13 @@
     {"nazov": "Výjazd v meste do 15 km", "cena": "20 €", "pozn": ""}
   ],
 
+  "dlazdice": [
+    {"foto": "booster", "nazov": "Auto nenaštartuje", "popis": "Booster, test batérie a nabíjania. Poviem, či batéria vydrží.", "cena": "35 € s výjazdom", "volba": "Auto nenaštartuje", "alt": "Štartovacie káble a štartovací zdroj pri aute"},
+    {"foto": "kontrolka", "nazov": "Svieti kontrolka", "popis": "Prečítam chyby a poviem, či môžete ďalej jazdiť.", "cena": "35 € + výjazd", "volba": "Svieti kontrolka", "alt": "Rozsvietená kontrolka na prístrojovej doske"},
+    {"foto": "motor", "nazov": "Drobné opravy a diely", "popis": "Sviečky, cievky, snímače, žiarovky a poistky priamo na mieste.", "cena": "od 10 € + diel", "volba": "Niečo iné", "alt": "Oprava v motorovom priestore kľúčom"},
+    {"foto": "koleso", "nazov": "Prezutie kolies", "popis": "Štyri kolesá na diskoch, kontrola tlaku a dotiahnutie momentovým kľúčom.", "cena": "30 € + výjazd", "volba": "Prezutie kolies", "alt": "Výmena kolesa na aute"}
+  ],
+
   "sluzby": [
     {
       "id": "nenastartuje",

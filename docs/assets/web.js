@@ -113,6 +113,15 @@
     if (vybrane) vybrane.focus();
   });
 
+  // Dlaždice služieb: klik vyberie problém vo formulári (odkaz potom posunie stránku na objednávku).
+  document.querySelectorAll('[data-volba]').forEach(function (odkaz) {
+    odkaz.addEventListener('click', function () {
+      var volba = form.querySelector('input[name=problem][value="' + odkaz.getAttribute('data-volba') + '"]');
+      if (volba) volba.checked = true;
+      if (!hotovo.hidden) { hotovo.hidden = true; form.hidden = false; }
+    });
+  });
+
   ['adresa', 'telefon'].forEach(function (meno) {
     pole(meno).addEventListener('input', function () {
       if (pole(meno).getAttribute('aria-invalid')) nastavChybu(meno, '');
