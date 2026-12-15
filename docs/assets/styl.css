@@ -34,7 +34,8 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--biela);color:var(--text);font-family:var(--pismo);font-size:1.0625rem;line-height:1.6;font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0;background:var(--biela);color:var(--text);font-family:var(--pismo);font-size:1.0625rem;line-height:1.6;font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+main{flex:1 0 auto}
 img,svg{display:block;max-width:100%}
 h1,h2,h3{margin:0;font-family:var(--nadpis);font-weight:700;line-height:1.05;letter-spacing:.005em;text-wrap:balance}
 p,ul,ol,dl,dd,figure{margin:0}

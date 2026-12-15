@@ -119,7 +119,7 @@
     });
   });
 
-  if (!('geolocation' in navigator)) {
+  if (!('geolocation' in navigator) || window.isSecureContext === false) {
     polohaTlacidlo.hidden = true;
   } else {
     polohaTlacidlo.addEventListener('click', function () {
