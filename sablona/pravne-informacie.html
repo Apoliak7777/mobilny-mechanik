@@ -33,7 +33,8 @@
         {% else %}<div><dt>Obchodné meno</dt><dd>{{ prev.nazov }}</dd></div>
         <div><dt>Sídlo</dt><dd>{{ prev.sidlo }}</dd></div>
         {% endif %}<div><dt>IČO</dt><dd>{{ prev.ico }}</dd></div>
-        {% if prev.platitel_dph %}<div><dt>IČ DPH</dt><dd>{{ prev.ic_dph }}</dd></div>
+        {% if prev.dic %}<div><dt>DIČ</dt><dd>{{ prev.dic }}</dd></div>
+        {% endif %}        {% if prev.platitel_dph %}<div><dt>IČ DPH</dt><dd>{{ prev.ic_dph }}</dd></div>
         {% endif %}<div><dt>Zápis</dt><dd>{{ prev.zapis }}</dd></div>
         {% if prev.cinnost %}<div><dt>Predmet činnosti</dt><dd>{{ prev.cinnost }}</dd></div>
         {% endif %}<div><dt>Telefón</dt><dd><a href="{{ tel.href }}">{{ tel.text }}</a></dd></div>

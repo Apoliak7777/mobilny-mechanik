@@ -218,6 +218,10 @@ def json_ld(u: dict, k: dict) -> str:
     }
     if k["tel"]["ok"]:
         data["telephone"] = k["tel"]["medzinarodne"]
+    if u["prevadzkovatel"].get("obchodne_meno"):
+        data["legalName"] = u["prevadzkovatel"]["obchodne_meno"]
+    if u["prevadzkovatel"].get("platitel_dph") and u["prevadzkovatel"].get("ic_dph"):
+        data["vatID"] = u["prevadzkovatel"]["ic_dph"]
     if k["email"]["ok"]:
         data["email"] = u["email"]
     if u.get("mesto"):
@@ -245,6 +249,7 @@ def json_ld(u: dict, k: dict) -> str:
 
 def priprav(u: dict) -> tuple[dict, list[str]]:
     chybaju: list[str] = []
+    odporucane: list[str] = []
     k: dict = dict(u)
 
     domena = (u.get("vlastna_domena") or "").strip().strip("/")
@@ -253,7 +258,7 @@ def priprav(u: dict) -> tuple[dict, list[str]]:
 
     mesto = (u.get("mesto") or "").strip()
     if not mesto:
-        chybaju.append("mesto, z ktorého mechanik vyráža")
+        odporucane.append("mesto, z ktorého mechanik vyráža (a obce v okolí)")
     k["mesto_text"] = mesto or chyba("mesto")
     # Vety s mestom: kým mesto chýba, web ho vynechá (namiesto hranatých zátvoriek), zoznam chýbajúcich ho hlási ďalej.
     k["mesto_veta"] = {
@@ -289,9 +294,9 @@ def priprav(u: dict) -> tuple[dict, list[str]]:
 
     mech = u["mechanik"]
     if not mech.get("meno"):
-        chybaju.append("meno mechanika (do časti Kto k vám príde)")
+        odporucane.append("meno mechanika (do časti Kto k vám príde)")
     if not mech.get("prax_rokov"):
-        chybaju.append("roky praxe mechanika")
+        odporucane.append("roky praxe mechanika")
     k["mech"] = {
         "ok": bool(mech.get("meno") and mech.get("prax_rokov")),
         "meno": mech.get("meno") or chyba("meno"),
@@ -328,6 +333,7 @@ def priprav(u: dict) -> tuple[dict, list[str]]:
         "ico": p.get("ico") or chyba("IČO"),
         "platitel_dph": bool(p.get("platitel_dph")),
         "ic_dph": p.get("ic_dph") or chyba("IČ DPH"),
+        "dic": p.get("dic") or "",
         "zapis": p.get("zapis") or chyba("zápis v registri"),
         "cinnost": p.get("cinnost") or "",
         "soi": f"Inšpektorát SOI pre {kraj}, {SOI[kraj]}" if kraj in SOI else chyba("inšpektorát SOI podľa kraja"),
@@ -353,7 +359,9 @@ def priprav(u: dict) -> tuple[dict, list[str]]:
     dnes = dt.date.today()
     k["rok"] = dnes.year
     k["dnes"] = f"{dnes.day}. {MESIACE[dnes.month - 1]} {dnes.year}"
+    # Indexovanie: len keď sú všetky údaje, ktoré chce § 4 ods. 1 zák. 22/2004 (odporúčané ho neblokujú).
     k["kompletne"] = not chybaju
+    k["odporucane"] = odporucane
     k["jsonld"] = json_ld(u, k)
 
     otisk = hashlib.sha1()
@@ -403,11 +411,15 @@ def main() -> int:
     print(f"Hotovo: {', '.join(STRANKY)}, robots.txt, sitemap.xml" + (", CNAME" if domena else "") + f" → {VYSTUP}")
     print(f"Adresa webu: {url}")
     if chybaju:
-        print(f"\nChýba {len(chybaju)} údajov (web má zatiaľ noindex):")
+        print(f"\nChýba {len(chybaju)} povinných údajov podľa § 4 zák. 22/2004 (web má zatiaľ noindex):")
         for polozka in chybaju:
             print(f"  - {polozka}")
     else:
-        print("Všetky povinné údaje sú vyplnené, web sa môže indexovať.")
+        print("Všetky povinné údaje podľa § 4 zák. 22/2004 sú vyplnené, web sa môže indexovať.")
+    if kontext["odporucane"]:
+        print(f"\nOdporúčané doplniť ({len(kontext['odporucane'])}, indexovanie neblokujú):")
+        for polozka in kontext["odporucane"]:
+            print(f"  - {polozka}")
     return 0
 
 

@@ -5,7 +5,7 @@
   "vlastna_domena": "mobilnymechanik.sk",
 
   "mesto": "",
-  "kraj": "",
+  "kraj": "Bratislavský kraj",
 
   "telefon": "0905 638 150",
   "whatsapp": true,
@@ -26,14 +26,15 @@
 
   "prevadzkovatel": {
     "_typ": "sro = obchodná spoločnosť, zivnostnik = fyzická osoba",
-    "typ": "",
-    "obchodne_meno": "",
-    "sidlo": "",
+    "typ": "sro",
+    "obchodne_meno": "PRAKTICOM, s. r. o.",
+    "sidlo": "Moravská 69B, 900 27 Bernolákovo",
     "bydlisko": "",
-    "ico": "",
-    "platitel_dph": false,
-    "ic_dph": "",
-    "zapis": "",
+    "ico": "50 813 871",
+    "platitel_dph": true,
+    "ic_dph": "SK2120490119",
+    "dic": "2120490119",
+    "zapis": "Obchodný register Mestského súdu Bratislava III, oddiel Sro, vložka č. 183896/B",
     "cinnost": "Diagnostika a opravy cestných motorových vozidiel"
   },
 
